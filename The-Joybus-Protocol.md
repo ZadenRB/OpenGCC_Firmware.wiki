@@ -76,7 +76,25 @@ A GameCube controller's state represents the users current inputs, as well as wh
 
 ### Data Modes
 
-In response to polling commands, the controller may send its state in a variety of formats (data modes) based on the console's request. There are 5 total modes. Modes 0-4 are used in response to the Short Poll (0x40) command based on the value of its second byte, and Mode 5 is used in response to Read Origin (0x41), Calibrate (0x42), and Long Poll (0x43).
+In response to polling commands, the controller may send its state in a variety of formats (data modes) based on the console's request. There are 5 total modes. Modes 0-4 are used in response to the Short Poll (0x40) command based on the value of its second byte, and Mode 5 is used in response to Read Origin (0x41), Calibrate (0x42), and Long Poll (0x43). The diagrams in each data mode show how it formats controller state. Each row in the diagrams is one byte, and state is sent from top to bottom. The key below identifies each symbol in the diagrams. In some cases, these symbols are combined with bit shift operations to indicate that only the top nibble of a piece of state is sent.
+
+| State                | Symbol |
+| -------------------- | ------ |
+| Origin Bit           | O      |
+| Start Button         | S      |
+| Y Button             | Y      |
+| X Button             | X      |
+| B Button             | B      |
+| Left Trigger Button  | LB     |
+| Right Trigger Button | RB     |
+| Left Stick X         | LX     |
+| Left Stick Y         | LY     |
+| Right Stick X        | RX     |
+| Right Stick Y        | RY     |
+| Left Trigger Analog  | LT     |
+| Right Trigger Analog | RT     |
+| A Analog             | AA     |
+| B Analog             | AB     |
 
 <details>
 <summary>Mode 0</summary>
@@ -101,12 +119,16 @@ Used in response to a Short Poll (0x40) with 0x01 as the second byte.
 
 Used in response to a Short Poll (0x40) with 0x02 as the second byte.
 
+![Mode 2](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/1b7d7eb1-5bd4-4d0f-ac42-70c6db91246c)
+
 </details>
 
 <details>
 <summary>Mode 3</summary>
 
 Used in response to a Short Poll (0x40) with 0x03 as the second byte. This is the most commonly used data mode.
+
+![Mode 3](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/c8ff3991-bdb9-4d19-8c43-37ca444d2b6f)
 
 </details>
 
@@ -115,12 +137,16 @@ Used in response to a Short Poll (0x40) with 0x03 as the second byte. This is th
 
 Used in response to a Short Poll (0x40) with 0x04 as the second byte.
 
+![Mode 4](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/bcaa22d1-1c9c-4ad2-9cad-34712055e0f2)
+
 </details>
 
 <details>
 <summary>Mode 5</summary>
 
 Used in response to Read Origin (0x41), Calibrate (0x42), and Long Poll (0x43).
+
+![Mode 5](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/0d4d8b53-69c1-47e3-99ce-3d3b44f9681d)
 
 </details>
 
