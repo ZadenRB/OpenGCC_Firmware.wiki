@@ -72,7 +72,7 @@ Reset is sent by the console to tell the controller to reset its internal state.
 
 ### Controller State
 
-A GameCube controller's state represents the users current inputs, as well as whether the controller has provided its origin to the console. In order to support other controller types, all GameCube input devices present a 1-byte analog A & B state, but for GameCube controllers these values are always zero. The specific format of the data sent varies by [Data Mode](#data-mode), but generally consists of two bytes giving button states and origin state, followed by one byte for each analog value in the order: left stick X, left stick Y, right stick X, right stick Y, left trigger, right trigger, analog A, analog B. Each data mode below has a graphical representation of its state, which may be easier to understand.
+A GameCube controller's state represents the users current inputs, as well as whether the controller has provided its origin to the console. In order to support other controller types, all GameCube input devices present a 1-byte analog A & B state, but for GameCube controllers these values are always zero. The specific format of the data sent varies by [data mode](#data-modes), but generally consists of two bytes giving button states and origin state, followed by one byte for each analog value in the order: left stick X, left stick Y, right stick X, right stick Y, left trigger, right trigger, analog A, analog B. Each data mode below has a graphical representation of its state, which may be easier to understand.
 
 ### Data Modes
 
@@ -154,7 +154,7 @@ Used in response to Read Origin (0x41), Calibrate (0x42), and Long Poll (0x43).
 
 A typical communication between the console and controller consists of an Identify command, followed by a Read Origin and any number of polling commands. This is visualized below.
 
-
+![Communication Flowchart](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/7baf27e1-1c31-4c69-9cb6-8622f2f11da1)
 
 # Additional Reading
 
