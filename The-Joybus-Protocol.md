@@ -29,7 +29,7 @@ There are 5 distinct commands the console will send to a GameCube controller. Ea
 | Long Poll   | 0x43     | 3              | 10              |
 | Reset       | 0xFF     | 1              | 3               |
 
-### Command Documentation
+### Command Descriptions
 <details>
 <summary>Identify (0x00)</summary>
 
