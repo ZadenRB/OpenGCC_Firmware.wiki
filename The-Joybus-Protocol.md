@@ -4,7 +4,7 @@ Joybus is the protocol is used by the N64, Game Boy Advance, and GameCube to com
 # Hardware
 Joybus operates over a single 3.3V bi-directional open-collector data line. This means the data line is at 3.3V normally, and the console or controller pulls it down to 0V, then releases it to 3.3V as needed to transmit data. Each bit begins with the data line pulled low, and when the line is released determines if the bit is a 0 or a 1. For a 0, the line is held low for 75% of the bit, and let high for the final 25%. For a 1, the line is held low for 25% of the bit, and let high for the final 75%. Additionally, the "stop bit" sent by the controller to indicate the end of the transfer is low for 50%, and high for the final 50% of the bit. The controller stop bit is low for 33%, and high for 66%.
 
-You'll notice I've been describing these high and low states in terms of percentages. This is because bit-lengths vary - 0s and 1s sent by the console last 5us (5 millionths of a second) each, while the console stop bit is only 3us. All bits sent by the controller are 4us in length. Even this isn't quite accurate, as though modern controller adapters will send bits that are precisely 5us in length, real consoles (and to a lesser extent, OEM controllers) aren't as accurate with their timing. I haven't conducted thorough data collection on this, but my Wii's bits are more like 4.3us each. This is another reason for the percentage descriptions above. In practice, it's best to leave some buffer, and consider a bit high or low based on the data line's value halfway through the theoretical bit length. For reference, below is the ideal shape of each bit (where each major grid line is 1us).
+You'll notice I've been describing these high and low states in terms of percentages. This is because bit lengths vary - 0 and 1 bits sent by the console last 5us (5 millionths of a second), while the console stop bit is only 3us. All bits sent by the controller are 4us in length. Even this isn't quite accurate, as though modern controller adapters will send bits that are precisely 5us in length, real consoles (and to a lesser extent, OEM controllers) aren't as accurate with their timing. I haven't conducted thorough data collection on this, but my Wii's bits are more like 4.3us each. This is another reason for the percentage descriptions above. In practice, it's best to leave some buffer, and consider a bit high or low based on the data line's value halfway through the theoretical bit length. For reference, below is the ideal shape of each bit (where each major grid line is 1us).
 
 ![Joybus Bits](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/fa90c910-15e5-456e-b06c-9284d4db7f81)
 
@@ -30,6 +30,11 @@ There are 5 distinct commands the console will send to a GameCube controller. Ea
 | Reset       | 0xFF     | 1              | 3               |
 
 ### Command Descriptions
+
+This flowchart provides a brief overview of each command's content and function. Keep in mind that the controller response (in blue) will always occur after the full command is sent, and the flowchart is simply ordered by when each command byte is sent. The following sections give a more thorough explanation of each command.
+
+![Commands Overview](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/4bd08f6b-c4e6-4135-80a9-88c416459b12)
+
 <details>
 <summary>Identify (0x00)</summary>
 
