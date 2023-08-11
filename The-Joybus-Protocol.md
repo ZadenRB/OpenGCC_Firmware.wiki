@@ -150,6 +150,12 @@ Used in response to Read Origin (0x41), Calibrate (0x42), and Long Poll (0x43).
 
 </details>
 
+## Communication Flowchart
+
+A typical communication between the console and controller consists of an Identify command, followed by a Read Origin and any number of polling commands. This is visualized below.
+
+
+
 # Additional Reading
 
 - [N64brew](https://n64brew.dev/wiki/Joybus_Protocol)
