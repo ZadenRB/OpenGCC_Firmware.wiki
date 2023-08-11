@@ -83,37 +83,43 @@ In response to polling commands, the controller may send its state in a variety 
 
 Used in response to a Short Poll (0x40) with 0x00 as the second byte.
 
-
-
+![Mode 0](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/2269cdd4-8d40-4f90-9877-9177b694905a)
 
 </details>
 
 <details>
 <summary>Mode 1</summary>
+
 Used in response to a Short Poll (0x40) with 0x01 as the second byte.
+
+![Mode 1](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/d1667471-c82d-4954-bb12-6f80862c1840)
 
 </details>
 
 <details>
 <summary>Mode 2</summary>
+
 Used in response to a Short Poll (0x40) with 0x02 as the second byte.
 
 </details>
 
 <details>
 <summary>Mode 3</summary>
+
 Used in response to a Short Poll (0x40) with 0x03 as the second byte. This is the most commonly used data mode.
 
 </details>
 
 <details>
 <summary>Mode 4</summary>
+
 Used in response to a Short Poll (0x40) with 0x04 as the second byte.
 
 </details>
 
 <details>
 <summary>Mode 5</summary>
+
 Used in response to Read Origin (0x41), Calibrate (0x42), and Long Poll (0x43).
 
 </details>
