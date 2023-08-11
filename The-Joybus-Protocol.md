@@ -1,5 +1,5 @@
 # Overview
-Joybus is the protocol is used by the N64, Game Boy Advance, and GameCube to communicate with controllers. This page focuses on Joybus as it relates to GameCube controllers, but be sure to check out [Additional Reading](#additional-reading) below for more info on N64 and Game Boy Advance.
+Joybus is the protocol is used by the N64, Game Boy Advance, and GameCube to communicate with controllers. This page focuses on Joybus as it relates to GameCube controllers, but be sure to check out [Additional Reading](#additional-reading) below for more info on N64 and Game Boy Advance implementations.
 
 # Hardware
 Joybus operates over a single 3.3V bi-directional open-collector data line. This means the data line is at 3.3V normally, and the console or controller pulls it down to 0V, then releases it to 3.3V as needed to transmit data. Each bit begins with the data line pulled low, and when the line is released determines if the bit is a 0 or a 1. For a 0, the line is held low for 75% of the bit, and let high for the final 25%. For a 1, the line is held low for 25% of the bit, and let high for the final 75%. Additionally, the "stop bit" sent by the controller to indicate the end of the transfer is low for 50%, and high for the final 50% of the bit. The controller stop bit is low for 33%, and high for 66%.
