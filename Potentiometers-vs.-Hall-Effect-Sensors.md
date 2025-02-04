@@ -1,6 +1,6 @@
 # Overview
 
-The two methods for measuring joystick values on GameCube controllers are potentiometers and hall effect sensors. While other technologies exist, such as the optical joysticks used in N64 controllers, here we'll focus on those.
+There are two methods used to measure joystick values on GameCube-style controllers (OEM and third-party). Potentiometers are the most common technology for joysticks in general, and are used in the original OEM GameCube controller. Hall effect sensors have gained popularity more recently, and are used in modern third-party GameCube controllers, such as the [PhobGCC](https://github.com/PhobGCC/PhobGCC-HW). While other technologies exist, such as the optical joysticks used in N64 controllers, here we'll focus on potentiometers and Hall effect sensors.
 
 # Potentiometer
 
@@ -22,7 +22,7 @@ The primary disadvantage of potentiometers is that the motion of the wiper acros
 
 ## What is a Hall effect sensor?
 
-A hall effect sensor measures the strength of a magnetic field by measuring a Hall voltage. As charge flows through a material, the presence of a magnetic field causes the charge carriers to follow a curved path, resulting in the Hall voltage across the material orthogonal to the direction of the current. In a joystick, each axis of the controller has a magnet mounted to it, with a Hall effect sensor below. As the joystick rotates, the distance from the magnet to the Hall effect sensor, and therefore the magnetic field applied to it, changes. However, the magnetic field does not vary linearly as the magnet rotates, so additional calibration and linearization is needed to convert the Hall effect sensor output to joystick position.
+A Hall effect sensor measures the strength of a magnetic field by measuring a Hall voltage. As charge flows through a material, the presence of a magnetic field causes the charge carriers to follow a curved path, resulting in the Hall voltage across the material orthogonal to the direction of the current. In a joystick, each axis of the controller has a magnet mounted to it, with a Hall effect sensor below. As the joystick rotates, the distance from the magnet to the Hall effect sensor, and therefore the magnetic field applied to it, changes. However, the magnetic field does not vary linearly as the magnet rotates, so additional calibration and linearization is needed to convert the Hall effect sensor output to joystick position.
 
 ![image](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/39bac4d4-e605-41b2-8c2e-984688986d9b)
 
