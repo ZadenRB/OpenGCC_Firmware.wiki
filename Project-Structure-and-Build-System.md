@@ -29,5 +29,6 @@ Each controller (or controller revision) contains a `CMakeLists.txt` which decla
 
 `config.hpp`, defined within each controller's folder contains configuration constants (defined using `constexpr`) that are used by the core OpenGCC code. They are used when code is shared between controllers, but might require the use of different pins for I/O, or where multiple standard implementations may be used depending on controller hardware. Joybus makes use of both of these features, where the pins selected for I/O also affect which joybus implementation is used. Below is the current list of `config.hpp` variables.
 
-* `JOYBUS_IN_PIN` - Pin used to read Joybus data being sent from the console (NOTE: If `JOYBUS_IN_PIN == JOYBUS_OUT_PIN`, the `single_pin_joybus.pio` implementation is used, otherwise `joybus.pio` is used).
-* `JOYBUS_OUT_PIN` - Pin used to write Joybus data being sent to the console (NOTE: If `JOYBUS_IN_PIN == JOYBUS_OUT_PIN`, the `single_pin_joybus.pio` implementation is used, otherwise `joybus.pio` is used).
+* `JOYBUS_IN_PIN` - Pin used to read Joybus data being sent from the console
+* `JOYBUS_OUT_PIN` - Pin used to write Joybus data being sent to the console
+  * If `JOYBUS_IN_PIN == JOYBUS_OUT_PIN`, the `single_pin_joybus.pio` implementation is used, otherwise `joybus.pio` is used
