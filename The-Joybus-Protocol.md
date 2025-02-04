@@ -1,5 +1,5 @@
 # Overview
-Joybus is the protocol is used by the N64, Game Boy Advance, and GameCube to communicate with controllers. This page focuses on Joybus as it relates to GameCube controllers, but be sure to check out [Additional Reading](#additional-reading) below for more info on N64 and Game Boy Advance implementations.
+Joybus is the protocol used by the N64, Game Boy Advance, and GameCube to communicate with controllers. This page focuses on Joybus as it relates to GameCube controllers, but be sure to check out [Additional Reading](#additional-reading) below for more info on N64 and Game Boy Advance implementations.
 
 # Hardware
 Joybus operates over a single 3.3V bi-directional open-collector data line. This means the data line is at 3.3V normally, and the console or controller pulls it down to 0V, then releases it to 3.3V as needed to transmit data. The circuit diagram below demonstrates the simple hardware involved, with the horizontal wire representing the data line between controller and console.
