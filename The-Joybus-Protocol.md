@@ -6,9 +6,9 @@ Joybus operates over a single 3.3V bi-directional open-collector data line. This
 
 ![Joybus Schematic](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/055c2183-7972-4d60-8940-a20871ea51b0)
 
-Each bit begins with the data line pulled low, and when the line is released determines if the bit is a 0 or a 1. For a 0, the line is held low for 75% of the bit, and let high for the final 25%. For a 1, the line is held low for 25% of the bit, and let high for the final 75%. Additionally, the "stop bit" sent by the controller to indicate the end of the transfer is low for 50%, and high for the final 50% of the bit. The controller stop bit is low for 33%, and high for 66%.
+Each bit begins with the data line pulled low. How long the line is held low determines if the bit is a 0 or a 1. For a 0, the line is held low for 75% of the bit, and let high for the final 25%. For a 1, the line is held low for 25% of the bit, and let high for the final 75%. Additionally, the "stop bit" sent by the controller to indicate the end of a transfer is low for 50%, and high for the final 50% of the bit. The controller stop bit is low for 33%, and high for 66%.
 
-You'll notice I've been describing these high and low states in terms of percentages. This is because bit lengths vary - 0 and 1 bits sent by the console last 5us (5 millionths of a second), while the console stop bit is only 3us. All bits sent by the controller are 4us in length. Additional, while modern controller adapters will send bits that are precisely 5us in length, real consoles (and to a lesser extent, OEM controllers) aren't as accurate with their timing. I haven't conducted thorough data collection on this, but my Wii's bits are more like 4.3us each. This is another reason for the percentage descriptions above. In practice, it's best to leave some buffer, and consider a bit high or low based on the data line's value halfway through the theoretical bit length. For reference, below is the ideal shape of each bit (where each major grid line is 1us).
+You'll notice these high and low states are described in terms of percentages. This is because bit lengths vary - 0 and 1 bits sent by the console last 5us (5 millionths of a second), while the console stop bit is only 3us. All bits sent by the controller are 4us in length. Additionaly, while modern controller adapters will send bits that are precisely 5us in length, real consoles (and to a lesser extent, OEM controllers) aren't as accurate with their timing (my Wii's bits are more like 4.3us each). In practice, it's best to leave some buffer, and consider a bit high or low based on the data line's value halfway through the theoretical bit length. For reference, below is the ideal shape of each bit, where each major grid line is 1us.
 
 ![Joybus Bits](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/fa90c910-15e5-456e-b06c-9284d4db7f81)
 
@@ -16,22 +16,22 @@ You'll notice I've been describing these high and low states in terms of percent
 
 ## Basics
 
-Because Joybus operates over a single data line, the console and controller cannot both transmit simultaneously. Instead, the controller sends a command, and the controller processes it and responds with the appropriate data. A generic transaction is outlined below (future diagrams will not include stop bits and will follow the same color key).
+Because Joybus operates over a single data line, the console and controller cannot both transmit simultaneously. Instead, the controller sends a command, and the controller processes it and responds with the appropriate data. A generic transaction is outlined below. Future diagrams will not include stop bits and will follow the same color key.
 
 ![Joybus Generic Transaction](https://github.com/ZadenRB/OpenGCC_Firmware/assets/20938000/c3f189c5-3c82-42a0-89c2-e6a118050d03)
 
 ## Commands
 
-There are 5 distinct commands the console will send to a GameCube controller. Each command consists of the command byte (Hex Code), and some commands send additional bytes (Command Length > 1). The table below provides a quick reference of the commands.
+There are 5 distinct commands the console will send to a GameCube controller. Each command consists of the command byte, and some commands send additional bytes (Command Length > 1). The table below provides a quick reference of the commands.
 
-| Command     | Hex Code | Command Length | Response Length |
-| ----------- | -------- | -------------- | --------------- |
-| Identify    | 0x00     | 1              | 3               |
-| Short Poll  | 0x40     | 3              | 8               |
-| Read Origin | 0x41     | 1              | 10              |
-| Calibrate   | 0x42     | 3              | 10              |
-| Long Poll   | 0x43     | 3              | 10              |
-| Reset       | 0xFF     | 1              | 3               |
+| Command     | Command Code | Command Length | Response Length |
+| ----------- | ------------ | -------------- | --------------- |
+| Identify    | 0x00         | 1              | 3               |
+| Short Poll  | 0x40         | 3              | 8               |
+| Read Origin | 0x41         | 1              | 10              |
+| Calibrate   | 0x42         | 3              | 10              |
+| Long Poll   | 0x43         | 3              | 10              |
+| Reset       | 0xFF         | 1              | 3               |
 
 ### Command Descriptions
 
