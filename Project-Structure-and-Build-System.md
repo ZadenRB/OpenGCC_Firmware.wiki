@@ -19,11 +19,11 @@ In general, changes should only be made to `opengcc` for the purposes of enablin
 
 ## The `controllers` Folder
 
-The layout of `controllers` is fairly simple. `controllers/<controller_name>` contains the code and build file(s) for a controller. For controllers with multiple revisions, the structure `controllers/<controller_name>/<revision_name>` is used. Each controller's code must implement setup and reading of buttons, sticks, and triggers. The required functions and documentation can be found in `opengcc/controller.hpp`. Additionally, `config.hpp` within each controller's contains definitions of controller-specific configuration that control functionality in the shared OpenGCC code. See [Build System](#build-system) for details.
+`controllers/<controller_name>` contains the code and build file(s) for a controller. For controllers with multiple revisions, the structure `controllers/<controller_name>/<revision_name>` is used. Each controller's code must implement setup and reading of buttons, sticks, and triggers. The required functions and documentation can be found in `opengcc/controller.hpp`. Additionally, `config.hpp` within each controller's contains definitions of controller-specific configuration that control functionality in the shared OpenGCC code. See [Build System](#build-system) for details.
 
 # Build System
 
-The build system for OpenGCC is relatively simple. Each controller (or controller revision) contains a `CMakeLists.txt` which declares that controller's executable and adds the controller-specific code as sources. It also links any RP2040 libraries required for reading the controller's sensors, and declares the flash size of the controller. Each controller should call `pico_add_extra_outputs` to generate UF2 files for easy flashing. The top-level `CMakeLists.txt` has an `add_controller` call for each controller which is given the controller folder and target name. This combines OpenGCC and controller-specific code and `config.hpp` for compilation.
+Each controller (or controller revision) contains a `CMakeLists.txt` which declares that controller's executable and adds the controller-specific code as sources. It also links any RP2040 libraries required for reading the controller's sensors, and declares the flash size of the controller. Each controller should call `pico_add_extra_outputs` to generate UF2 files for easy flashing. The top-level `CMakeLists.txt` has an `add_controller` call for each controller which is given the controller folder and target name. This combines OpenGCC and controller-specific code and `config.hpp` for compilation.
 
 ## The `config.hpp` File
 
