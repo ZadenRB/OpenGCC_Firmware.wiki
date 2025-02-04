@@ -1,6 +1,6 @@
 # Overview
 
-Each trigger on a GameCube controller actually consists of two inputs, an analog value from 0-255 measuring how far the trigger is depressed, and a digital value when the trigger is fully depressed. Since the GameCube was the last console with analog trigger values, few titles on more recent consoles will use the analog value as analog. For instance, Super Smash Bros. Ultimate simply has a threshold (79) at which the trigger is considered "pressed", but **does not actually use the digital input**, instead treating the analog input as a digital on/off at that threshold. By contrast, in Super Smash Bros. Melee the analog range is used to control the strength of your analog shield (capped at 140), while the digital input is used for the digital shield.
+Each trigger on a GameCube controller actually consists of two inputs, an analog value from 0-255 measuring how far the trigger is depressed, and a digital value when the trigger is fully depressed. Since the GameCube was the last Nintendo console with analog trigger values, newer titles do not use the full range of the analog trigger. For instance, Super Smash Bros. Ultimate simply has a threshold (79) at which the trigger is considered "pressed", but **does not actually use the digital input**, instead treating the analog input as a digital on/off at that threshold. By contrast, in Super Smash Bros. Melee the analog range is used to control the strength of your analog shield (capped at 140), while the digital input is used for the digital shield.
 
 # Trigger modifications
 
