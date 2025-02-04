@@ -1,6 +1,6 @@
 # Overview
 
-This page is intended to give a high-level description of how the project is laid out and how functionality is grouped for contributors, as well as an explanation of the build system and configuration.
+This page gives a high-level description of how the project is laid out and how functionality is grouped for contributors, as well as an explanation of the build system and configuration.
 
 # Project Structure
 
