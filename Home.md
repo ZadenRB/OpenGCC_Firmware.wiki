@@ -1,1 +1,1 @@
-Welcome to the OpenGCC Firmware wiki! Here you'll find the user guide for OpenGCC controllers, technical documentation of the project and feature implementations, as well as technical information about GameCube controllers that is relevant to controller and firmware development.
+Welcome to the OpenGCC Firmware wiki! Here you'll find the user guide for OpenGCC controllers, technical documentation of the project and feature implementations, as well as information about GameCube controllers that is relevant to controller and firmware development.
