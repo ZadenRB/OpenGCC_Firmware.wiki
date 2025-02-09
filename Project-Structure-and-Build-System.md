@@ -23,12 +23,15 @@ In general, changes should only be made to `opengcc` for the purposes of enablin
 
 # Build System
 
-Each controller (or controller revision) contains a `CMakeLists.txt` which declares that controller's executable and adds the controller-specific code as sources. It also links any RP2040 libraries required for reading the controller's sensors, and declares the flash size of the controller. Each controller should call `pico_add_extra_outputs` to generate UF2 files for easy flashing. The top-level `CMakeLists.txt` has an `add_controller` call for each controller which is given the controller folder and target name. This combines OpenGCC and controller-specific code and `config.hpp` for compilation.
+Each controller (or controller revision) contains a `CMakeLists.txt` which declares that controller's executable and adds the controller-specific code as sources. It also links any RP2040 libraries required for reading the controller's sensors, and declares the relevant compile definitions for the controller. Each controller should call `pico_add_extra_outputs` to generate UF2 files for easy flashing. The top-level `CMakeLists.txt` has an `add_subdirectory` call for each controller. This combines OpenGCC and controller-specific code and compile definitions for compilation.
 
-## The `config.hpp` File
+## Compile definitions
 
-`config.hpp`, defined within each controller's folder contains configuration constants (defined using `constexpr`) that are used by the core OpenGCC code. They are used when code is shared between controllers, but might require the use of different pins for I/O, or where multiple standard implementations may be used depending on controller hardware. Joybus makes use of both of these features, where the pins selected for I/O also affect which joybus implementation is used. Below is the current list of `config.hpp` variables.
+The `CMakeLists.txt` within each controller's folder contains configuration constants (defined using `target_compile_definitions`) that are used by the core OpenGCC code. They are used when code is shared between controllers, but might require the use of different pins for I/O, or where multiple standard implementations may be used depending on controller hardware. Joybus makes use of both of these features, where the pins selected for I/O also affect which joybus implementation is used. Below is the current list compile defines.
 
+* `PICO_FLASH_SIZE_BYTES` - The number of bytes of flash on the controller
 * `JOYBUS_IN_PIN` - Pin used to read Joybus data being sent from the console
 * `JOYBUS_OUT_PIN` - Pin used to write Joybus data being sent to the console
   * If `JOYBUS_IN_PIN == JOYBUS_OUT_PIN`, the `single_pin_joybus.pio` implementation is used, otherwise `joybus.pio` is used
+* `NORMALIZATION_ALGORITHM` - Determines what equation is used to normalize sensor output
+  * Valid values are `POLYNOMIAL`, `LINEAR`, and `NONE`
