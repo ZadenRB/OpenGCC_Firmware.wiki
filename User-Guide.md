@@ -14,7 +14,7 @@ In order to get a new controller to a fully functional state, the sticks simply 
 6. Disconnect and reconnect the controller to confirm that your configuration was saved
 7. Optional: Reconnect while holding Start+B to load your secondary profile & configure it
 
-# Toggle Safe Mode (START+X+Y+A+Z)
+# Toggle Safe Mode (START+Y+A+Z)
 Every time an OpenGCC controller is powered on, it is in safe mode. This, along with the requirement to hold configuration combinations for 3 seconds, prevents accidentally entering configuration modes. Before any of the button combinations below will work, you must toggle safe mode off by holding START+X+Y+A+Z for 3 seconds.
 
 # Swap Button Mapping (START+X+A)
